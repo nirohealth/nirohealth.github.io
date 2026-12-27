@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Get the Zanskar app</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2G62W5V8V4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2G62W5V8V4');
+  </script>
+</head>
+<body>
+  <script>
+    (function () {
+      var PLAY_APP_ID = 'com.nirohealth.niro';
+      var APPLE_APP_ID = '6466461066';
+      var APPLE_PT = ''; // <-- paste your Apple provider token here (the number after pt=)
+      var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+
+      var params = new URLSearchParams(window.location.search);
+      var utm = {};
+      UTM_KEYS.forEach(function (k) { var v = params.get(k); if (v) utm[k] = v.slice(0, 100); });
+
+      var referrer = Object.keys(utm).map(function (k) { return k + '=' + encodeURIComponent(utm[k]); }).join('&');
+      var playUrl = 'https://play.google.com/store/apps/details?id=' + PLAY_APP_ID +
+        (referrer ? '&referrer=' + encodeURIComponent(referrer) : '');
+
+      var ct = [utm.utm_source, utm.utm_medium].filter(Boolean).join('_').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 40);
+      var iosUrl = 'https://apps.apple.com/in/app/id' + APPLE_APP_ID;
+      if (APPLE_PT && ct) iosUrl += '?pt=' + encodeURIComponent(APPLE_PT) + '&ct=' + encodeURIComponent(ct) + '&mt=8';
+
+      var ua = navigator.userAgent || '';
+      var isAndroid = /android/i.test(ua);
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var target = isIOS ? iosUrl : playUrl; // Android and computers -> Play Store
+
+      var done = false;
+      function go() { if (done) return; done = true; window.location.replace(target); }
+
+      gtag('event', 'app_download_click', Object.assign({
+        platform: isAndroid ? 'android' : (isIOS ? 'ios' : 'desktop'),
+        transport_type: 'beacon',
+        event_callback: go
+      }, utm));
+      setTimeout(go, 1000);
+    })();
+  </script>
+</body>
+</html>
